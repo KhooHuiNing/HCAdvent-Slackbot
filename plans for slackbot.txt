@@ -1,0 +1,6 @@
+timer to slack lol --> want to check if the member sent a message after that
+prisoners dilemma
+agent code?? to be awake for a while and change its inputs (we'll see)
+
+links:
+https://api.slack.com/apps/A0CTNF5J607/slash-commands?saved=1

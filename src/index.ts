@@ -19,7 +19,7 @@ function RandomInt (mina: number, maxa: number): number {
 
 function keybash (leng: number=20): string {
     let bash: string = "";
-    const chara: string = "aassddffjjkkllasdfjklffggwwiivvbbqertyuopzxcvm";
+    const chara: string = "asdfjkl;;;;ghaassddffjjkkllasdfjklffggwwiivvbbqertyuopzxcvm";
     
     for (let i=0; i<leng; i++) {
         let index = RandomInt(0,chara.length-1)
@@ -72,7 +72,7 @@ function keybash (leng: number=20): string {
         return z
     }
 
-    app.command("/naptimer", async ({ command, ack, say, event, client}) => {
+    app.command("/naptimer", async ({ command, ack, say, client}) => {
         await ack();
         let call='zzz';
         let time =60;
@@ -114,7 +114,7 @@ function keybash (leng: number=20): string {
             sleep(time-totaltime);
         }
 
-        const userinfo = await client.users.info({ user: event.user});
+        const userinfo = await client.users.info({ user: command.user_id});
         let username = userinfo.user?.profile?.display_name || userinfo.user?.real_name || userinfo.user?.name || "";
         if (username!="") {
             username=" "+username
@@ -125,6 +125,17 @@ function keybash (leng: number=20): string {
     await app.start(Number(process.env.PORT) || 3000);
 
     app.logger.info('Your Slack bot is running!');
+
+    app.command("/keybash", async ({command,ack,say})=>{
+        await ack();
+
+        if (!command.text.trim() || Number.isNaN(Number(command.text)) || Number(command.text)<=0) {
+            await say("You woke Slackey! Shame on you :(");
+            return;
+        }
+
+        await say(keybash(Number(command.text)));
+    });
 
 //     try {
 //     const result = await app.client.users.conversations({
